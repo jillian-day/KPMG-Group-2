@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple retail customer order and returns information page.">
+  <title>Retail Order & Returns | Customer Service</title>
+
+  <!-- Bootstrap CSS provides the responsive grid, navigation, and utility classes. -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* Brand-inspired styling: restrained colors, readable type, and clear focus states. */
+    :root {
+      --retail-ink: #18324a;
+      --retail-blue: #215b83;
+      --retail-blue-dark: #174563;
+      --retail-pale: #edf5f9;
+      --retail-accent: #f2b84b;
+    }
+
+    body {
+      color: #263746;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .navbar-brand, h1, h2, h3 { color: var(--retail-ink); }
+    .navbar-brand { font-weight: 750; letter-spacing: -0.02em; }
+    .nav-link { font-weight: 600; }
+    .nav-link:focus-visible, a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--retail-accent);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--retail-pale), #ffffff 75%);
+      border-bottom: 1px solid #dce8ef;
+    }
+    .hero-panel {
+      background: #fff;
+      border: 1px solid #d9e5ec;
+      border-radius: 1.25rem;
+      box-shadow: 0 1rem 2.5rem rgba(24, 50, 74, .08);
+    }
+    .eyebrow {
+      color: var(--retail-blue);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .btn-retail {
+      background: var(--retail-blue);
+      border-color: var(--retail-blue);
+      color: #fff;
+      font-weight: 650;
+    }
+    .btn-retail:hover { background: var(--retail-blue-dark); color: #fff; }
+    .info-card {
+      height: 100%;
+      border: 1px solid #dce6ec;
+      border-radius: 1rem;
+      background: #fff;
+    }
+    .status-dot {
+      display: inline-block;
+      width: .6rem;
+      height: .6rem;
+      margin-right: .45rem;
+      border-radius: 50%;
+      background: #b7791f;
+      vertical-align: middle;
+    }
+    .section-muted { background: #f6f9fb; }
+    footer { background: var(--retail-ink); color: #fff; }
+    footer a { color: #e4f2fc; }
+    footer a:hover { color: #fff; }
+    .small-note { font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <!-- Navigation: anchor links lead to the main sections on this single page. -->
+  <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand" href="#home">Northstar Retail</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#mainNavigation" aria-controls="mainNavigation"
+              aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavigation">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero: introduces the retail organization and its current manual order/return process. -->
+    <header class="hero py-5 py-lg-6" id="home">
+      <div class="container py-3 py-lg-5">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-7">
+            <p class="eyebrow mb-3">Customer care · Orders & returns</p>
+            <h1 class="display-5 fw-bold mb-3">Your order, supported from checkout to return.</h1>
+            <p class="lead mb-4">
+              Northstar Retail helps customers purchase everyday essentials and get support
+              when an order needs to be tracked, changed, or returned. Today, many requests
+              are handled manually by our customer service team.
+            </p>
+            <div class="d-flex flex-column flex-sm-row gap-3">
+              <a class="btn btn-retail btn-lg" href="#process-updates">View current process</a>
+              <a class="btn btn-outline-secondary btn-lg" href="#contact">Contact customer care</a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="hero-panel p-4 p-md-5">
+              <p class="eyebrow mb-2">How it works today</p>
+              <h2 class="h4 fw-bold mb-3">A people-powered process</h2>
+              <ol class="mb-0 ps-3">
+                <li class="mb-2">Customer contacts support with an order or return question.</li>
+                <li class="mb-2">A team member checks order details and applicable policy.</li>
+                <li class="mb-2">The team confirms next steps and follows up with the customer.</li>
+                <li>Updates may require manual review and communication.</li>
+              </ol>
+              <p class="small-note text-secondary mt-3 mb-0">
+                This page is an informational prototype; it does not access or change real orders.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- About: explains the audience, purpose, and basic customer journey. -->
+    <section class="py-5 py-lg-6" id="about">
+      <div class="container py-2">
+        <div class="row justify-content-between align-items-end mb-4">
+          <div class="col-lg-8">
+            <p class="eyebrow mb-2">About the process</p>
+            <h2 class="fw-bold mb-3">Clear help for every order</h2>
+            <p class="mb-0">
+              This process is used by retail customers who need assistance with purchases,
+              delivery questions, cancellations, or returns. Its purpose is to resolve
+              requests accurately, explain available options, and keep customers informed.
+            </p>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <article class="info-card p-4">
+              <div class="fs-2 mb-2" aria-hidden="true">🧾</div>
+              <h3 class="h5 fw-bold">1. Share order details</h3>
+              <p class="mb-0">Customers provide an order reference and explain what they need help with through the available support channel.</p>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="info-card p-4">
+              <div class="fs-2 mb-2" aria-hidden="true">🔎</div>
+              <h3 class="h5 fw-bold">2. Review the request</h3>
+              <p class="mb-0">A service team member checks the order, confirms relevant details, and reviews the applicable order or returns guidance.</p>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="info-card p-4">
+              <div class="fs-2 mb-2" aria-hidden="true">📬</div>
+              <h3 class="h5 fw-bold">3. Confirm next steps</h3>
+              <p class="mb-0">The customer receives an explanation of the next action, such as a delivery update or instructions for a return request.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Current information: describes the manual state without implying live system integration. -->
+    <section class="section-muted py-5 py-lg-6" id="process-updates">
+      <div class="container py-2">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-5">
+            <p class="eyebrow mb-2">Current information</p>
+            <h2 class="fw-bold mb-3">What customers should know</h2>
+            <p>
+              Order and return requests are currently supported through a manual workflow.
+              Response times can vary depending on request volume and the details that need
+              to be checked.
+            </p>
+            <p class="mb-0">
+              Keep your order confirmation available when contacting customer care. Please
+              avoid sharing payment card details or passwords in a support message.
+            </p>
+          </div>
+          <div class="col-lg-7">
+            <div class="info-card p-4 p-md-5">
+              <div class="d-flex align-items-start gap-3 mb-4">
+                <span class="status-dot mt-2" aria-hidden="true"></span>
+                <div>
+                  <h3 class="h5 fw-bold mb-1">Manual review in progress</h3>
+                  <p class="text-secondary mb-0">Requests are reviewed by a customer service team member.</p>
+                </div>
+              </div>
+              <hr>
+              <h3 class="h6 fw-bold">Before you contact us</h3>
+              <ul class="mb-4">
+                <li>Have your order number ready, if available.</li>
+                <li>Describe the issue and the outcome you are requesting.</li>
+                <li>For a return, keep the item and packaging until you receive instructions.</li>
+              </ul>
+              <div class="alert alert-info mb-0" role="note">
+                <strong>Prototype notice:</strong> This page does not submit requests, check shipment status,
+                issue refunds, or confirm return eligibility. Contact customer care for case-specific guidance.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact: gives customers a clear next step. Replace example contact details before publishing. -->
+    <section class="py-5 py-lg-6" id="contact">
+      <div class="container py-2">
+        <div class="row justify-content-center text-center">
+          <div class="col-lg-8">
+            <p class="eyebrow mb-2">Contact</p>
+            <h2 class="fw-bold mb-3">Need help with an order?</h2>
+            <p class="mb-4">
+              Contact the customer care team for help with order questions, delivery concerns,
+              or return instructions. The details below are examples and should be replaced
+              with your organization’s approved contact information.
+            </p>
+            <a class="btn btn-retail btn-lg" href="mailto:customers@example.com">Email customer care</a>
+            <p class="small-note text-secondary mt-3 mb-0">Example address: customers@example.com</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer: includes useful navigation and example social links; update before production use. -->
+  <footer class="py-4" id="site-footer">
+    <div class="container">
+      <div class="row align-items-center gy-3">
+        <div class="col-md-6">
+          <p class="fw-bold mb-1">Northstar Retail</p>
+          <p class="small mb-0">Customer support for orders and returns.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <a class="me-3" href="#home">Back to top</a>
+          <a class="me-3" href="#contact">Contact</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+      </div>
+      <hr class="border-light opacity-25 my-3">
+      <p class="small mb-0">&copy; <span id="currentYear"></span> Northstar Retail. Replace sample branding and contact details before publishing.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap's JavaScript bundle powers the mobile navigation toggle. -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Small client-side enhancement: keep the copyright year current.
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
