@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Retail order tracking, customer service, and returns information.">
+<title>Northstar Retail | Orders & Returns</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+:root{--ink:#18324a;--blue:#215b83;--pale:#edf5f9;--accent:#f2b84b}
+body{color:#263746;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6}
+h1,h2,h3,.navbar-brand{color:var(--ink)}.navbar-brand{font-weight:750}.nav-link{font-weight:600}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.hero{background:linear-gradient(135deg,var(--pale),#fff 75%);border-bottom:1px solid #dce8ef}
+.hero-panel,.info-card{background:#fff;border:1px solid #dce6ec;border-radius:1rem;box-shadow:0 .75rem 2rem rgba(24,50,74,.06)}
+.eyebrow{color:var(--blue);font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.btn-retail{background:var(--blue);border-color:var(--blue);color:white;font-weight:650}.btn-retail:hover{background:#174563;color:white}
+.section-muted{background:#f6f9fb}.map-frame{width:100%;min-height:300px;border:0;border-radius:.75rem;background:#eaf1f5}
+.small-note{font-size:.92rem}footer{background:var(--ink);color:white}footer a{color:#e4f2fc}footer a:hover{color:white}
+.required-label:after{content:" (required)";font-size:.85em;font-weight:400}
+.table-wrap{border:1px solid #dce6ec;border-radius:.75rem;overflow:hidden}
+.table thead th{background:#edf5f9;color:var(--ink);white-space:nowrap}
+</style>
+</head>
+<body>
+<!-- Navigation: Draft 1 links retained and expanded to include tracking and requests. -->
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top" aria-label="Main navigation">
+<div class="container"><a class="navbar-brand" href="#home">Northstar Retail</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="mainNavigation"><ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+<li class="nav-item"><a class="nav-link" href="#home">Home</a></li><li class="nav-item"><a class="nav-link" href="#about">About</a></li><li class="nav-item"><a class="nav-link" href="#tracking">Track order</a></li><li class="nav-item"><a class="nav-link" href="#customer-care">Customer care & returns</a></li><li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+</ul></div></div></nav>
+<main>
+<!-- HERO: core business/process information from Draft 1 remains. -->
+<header class="hero py-5" id="home"><div class="container py-3 py-lg-5"><div class="row align-items-center g-4 g-lg-5">
+<div class="col-lg-7"><p class="eyebrow mb-3">Customer care · Orders & returns</p><h1 class="display-5 fw-bold mb-3">Your order, supported from checkout to return.</h1>
+<p class="lead mb-4">Northstar Retail helps customers purchase everyday essentials and get support when an order needs to be tracked, changed, or returned. This page brings order tracking, current process guidance, and service requests together.</p>
+<div class="d-flex flex-column flex-sm-row gap-3"><a class="btn btn-retail btn-lg" href="#tracking">Track an order</a><a class="btn btn-outline-secondary btn-lg" href="#customer-care">Get customer support</a></div></div>
+<div class="col-lg-5"><div class="hero-panel p-4 p-md-5"><p class="eyebrow mb-2">A simpler customer journey</p><h2 class="h4 fw-bold mb-3">Self-service first, support when needed</h2>
+<ol class="mb-0 ps-3"><li class="mb-2">Enter an order number to find its sample record.</li><li class="mb-2">Review the current process guidance.</li><li>Send a structured customer service or return request using the form.</li></ol>
+<p class="small-note text-secondary mt-3 mb-0">This client-side prototype uses sample records only and is not connected to live retail systems.</p></div></div>
+</div></div></header>
+
+<!-- ABOUT: keeps Draft 1 explanation of process users, purpose, and steps. -->
+<section class="py-5" id="about"><div class="container py-2"><p class="eyebrow mb-2">About the process</p><h2 class="fw-bold mb-3">Clear help for every order</h2>
+<p class="mb-4 col-lg-10">This process is used by retail customers who need assistance with purchases, delivery questions, cancellations, or returns. Its purpose is to resolve requests accurately, explain available options, and keep customers informed. The original workflow relied on manual checks and customer-service follow-up.</p>
+<div class="row g-4"><div class="col-md-4"><article class="info-card p-4 h-100"><div class="fs-2 mb-2" aria-hidden="true">🧾</div><h3 class="h5 fw-bold">1. Share order details</h3><p class="mb-0">Customers provide an order reference and explain what they need help with.</p></article></div>
+<div class="col-md-4"><article class="info-card p-4 h-100"><div class="fs-2 mb-2" aria-hidden="true">🔎</div><h3 class="h5 fw-bold">2. Review the request</h3><p class="mb-0">A service team member checks order details and reviews applicable order or returns guidance.</p></article></div>
+<div class="col-md-4"><article class="info-card p-4 h-100"><div class="fs-2 mb-2" aria-hidden="true">📬</div><h3 class="h5 fw-bold">3. Confirm next steps</h3><p class="mb-0">The customer receives the next action, such as a delivery update or return instructions.</p></article></div></div>
+</div></section>
+
+<!-- TRACKING SECTION: order number filters the searchable sample table and highlights the match.
+     Sample data is local JavaScript data only; real tracking requires secure API integration. -->
+<section class="section-muted py-5" id="tracking"><div class="container py-2">
+<div class="row g-4 align-items-start"><div class="col-lg-5"><p class="eyebrow mb-2">Order tracking</p><h2 class="fw-bold mb-3">Track your package</h2>
+<p>Enter the order number from your confirmation to search the sample order table. The matching row will appear below.</p>
+<form id="trackingForm" class="info-card p-4" novalidate>
+<label for="orderSearch" class="form-label fw-semibold required-label">Order number</label>
+<input id="orderSearch" class="form-control form-control-lg" type="search" placeholder="Try NR-10482" autocomplete="off" required aria-describedby="trackingHelp">
+<div id="trackingHelp" class="form-text">Try NR-10482, NR-10517, or NR-10603 in this demo.</div>
+<div class="d-flex gap-2 mt-3"><button class="btn btn-retail" type="submit">Find order</button><button class="btn btn-outline-secondary" id="clearSearch" type="button">Clear</button></div>
+<div id="trackingMessage" class="mt-3" role="status" aria-live="polite"></div>
+</form></div>
+<div class="col-lg-7"><h3 class="h5 fw-bold mb-2">Delivery area map</h3><p class="small-note text-secondary">General reference map only—not a live package locator.</p>
+<!-- Embedded map retained from Draft 2. -->
+<iframe class="map-frame" title="General map of the Salt Lake City area" src="https://www.google.com/maps?q=Salt%20Lake%20City%2C%20Utah&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+<p class="small-note text-secondary mt-2">A live package location requires an approved carrier or order-management integration.</p></div></div>
+
+<div class="mt-4"><div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-3"><div><h3 class="h4 fw-bold mb-1">Searchable order status table</h3><p class="small-note text-secondary mb-0">The table starts with demo records and filters as you type an order number.</p></div><span id="resultCount" class="badge text-bg-secondary align-self-start align-self-md-auto">3 sample orders</span></div>
+<div class="table-wrap"><div class="table-responsive"><table class="table table-hover align-middle mb-0" id="ordersTable">
+<caption class="visually-hidden">Sample order tracking records. These are demonstration data, not live shipments.</caption>
+<thead><tr><th scope="col">Order number</th><th scope="col">Status</th><th scope="col">Estimated delivery</th><th scope="col">Latest update</th></tr></thead>
+<tbody id="ordersBody"><tr><td colspan="4" class="text-center text-secondary py-4">Enter an order number to find a matching sample record.</td></tr></tbody>
+</table></div></div>
+<p class="small-note text-secondary mt-2 mb-0">Demo data only: no real order information is accessed. Avoid entering private information beyond the order reference.</p>
+<div class="alert alert-success mt-3 mb-0"><strong>Process improvement:</strong> An order-number lookup puts the relevant record in one place, reduces manual searching and repeat questions, and helps customers find the latest sample update faster. A production version should retrieve verified status from the order system.</div>
+</div>
+</div></section>
+
+<!-- COMBINED FEATURE: Current Information + customer care/order/returns guidance and request form
+     are consolidated into one section to avoid making customers navigate between separate areas. -->
+<section class="py-5" id="customer-care"><div class="container py-2">
+<div class="row g-4"><div class="col-lg-5"><p class="eyebrow mb-2">Current information & customer care</p><h2 class="fw-bold mb-3">Order help and returns, all in one place</h2>
+<p>The original process relied on manual checks and customer-service follow-up. This combined section keeps current guidance and the request form together, so customers can review what to prepare and then submit the details in the same place.</p>
+<div class="info-card p-4 mb-3"><h3 class="h5 fw-bold">Before you contact us</h3><ul class="mb-0"><li>Have your order number ready, if available.</li><li>Describe the issue and the outcome you are requesting.</li><li>For a return, keep the item and packaging until you receive instructions.</li></ul></div>
+<div class="alert alert-info" role="note"><strong>Prototype notice:</strong> This page does not submit real requests, issue refunds, confirm return eligibility, or retrieve live shipment status. Do not enter payment card details or passwords.</div>
+<p class="mb-2">Need help outside this form? Contact customer care using the example address below.</p><a href="mailto:customers@example.com">customers@example.com</a><p class="small-note text-secondary mt-1">Replace this example address with your approved business contact.</p>
+</div>
+<div class="col-lg-7"><form id="serviceForm" class="info-card p-4 p-md-5" novalidate><h3 class="h4 fw-bold mb-3">Customer service & returns request</h3><p class="small-note text-secondary">Complete the required fields. This demo validates the form locally; it does not send or store your information.</p>
+<div class="row g-3">
+<div class="col-md-6"><label for="customerName" class="form-label fw-semibold required-label">Your name</label><input id="customerName" class="form-control" required maxlength="80" autocomplete="name"><div class="invalid-feedback">Enter your name.</div></div>
+<div class="col-md-6"><label for="customerEmail" class="form-label fw-semibold required-label">Email address</label><input id="customerEmail" type="email" class="form-control" required maxlength="120" autocomplete="email"><div class="invalid-feedback">Enter a valid email address.</div></div>
+<div class="col-md-6"><label for="requestOrder" class="form-label fw-semibold">Order number (if available)</label><input id="requestOrder" class="form-control" maxlength="40" placeholder="Example: NR-10482"></div>
+<div class="col-md-6"><label for="requestType" class="form-label fw-semibold required-label">Request type</label><select id="requestType" class="form-select" required><option value="">Choose a request</option><option>Order or delivery question</option><option>Return request</option><option>Damaged or incorrect item</option><option>Cancellation or order change</option><option>Other customer service</option></select><div class="invalid-feedback">Choose a request type.</div></div>
+<div class="col-12"><label for="requestDetails" class="form-label fw-semibold required-label">How can we help?</label><textarea id="requestDetails" class="form-control" rows="4" required minlength="10" maxlength="1000" aria-describedby="detailsHelp"></textarea><div id="detailsHelp" class="form-text">Describe the issue and requested outcome (10–1,000 characters).</div><div class="invalid-feedback">Please describe your request in at least 10 characters.</div></div>
+<div class="col-12"><div class="form-check"><input id="privacyConfirm" class="form-check-input" type="checkbox" required><label for="privacyConfirm" class="form-check-label required-label">I understand this prototype does not send or store my request.</label><div class="invalid-feedback">Please confirm you understand how this demo works.</div></div></div>
+<div class="col-12"><button class="btn btn-retail btn-lg w-100" type="submit">Validate request</button></div></div><div id="formResult" class="mt-4" role="status" aria-live="polite"></div>
+</form>
+<div class="alert alert-success mt-3 mb-0"><strong>Process improvement:</strong> Combining guidance and the request form cuts down on navigation and helps customers provide complete details upfront. A production form should securely route requests to an approved customer-service system.</div>
+</div></div></div></section>
+
+<!-- CONTACT anchor and footer details from Draft 1 retained. -->
+<section class="section-muted py-4" id="contact"><div class="container text-center"><h2 class="h4 fw-bold">Need more help?</h2><p class="mb-2">Contact Northstar Retail customer care for order questions, delivery concerns, or return instructions.</p><a href="mailto:customers@example.com">Email customer care</a></div></section>
+</main>
+<footer class="py-4"><div class="container"><div class="row align-items-center gy-3"><div class="col-md-6"><p class="fw-bold mb-1">Northstar Retail</p><p class="small mb-0">Customer support for orders and returns.</p></div><div class="col-md-6 text-md-end"><a class="me-3" href="#home">Back to top</a><a class="me-3" href="#contact">Contact</a><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></div></div><hr class="border-light opacity-25 my-3"><p class="small mb-0">&copy; <span id="currentYear"></span> Northstar Retail. Replace sample branding and contact details before publishing.</p></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Draft 1 enhancement: current copyright year.
+document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+// NEW FEATURE 1: local demo order dataset and searchable table.
+// Typing/submitting an order number filters the table; matching rows are highlighted.
+// Replace this sample array with results from a secure, approved order API in production.
+const demoOrders = [
+  {order:"NR-10482", status:"In transit", delivery:"Nov 2, 2026", update:"Package departed regional facility"},
+  {order:"NR-10517", status:"Out for delivery", delivery:"Oct 30, 2026", update:"With local delivery driver"},
+  {order:"NR-10603", status:"Order received", delivery:"Nov 4, 2026", update:"Order processed; awaiting carrier pickup"}
+];
+const trackingForm = document.getElementById("trackingForm");
+const orderSearch = document.getElementById("orderSearch");
+const ordersBody = document.getElementById("ordersBody");
+const trackingMessage = document.getElementById("trackingMessage");
+const resultCount = document.getElementById("resultCount");
+
+function renderOrders(query) {
+  const normalized = query.trim().toUpperCase();
+  const matches = normalized ? demoOrders.filter(item => item.order.includes(normalized)) : [];
+  ordersBody.replaceChildren();
+  trackingMessage.replaceChildren();
+
+  if (!normalized) {
+    const row = ordersBody.insertRow();
+    const cell = row.insertCell();
+    cell.colSpan = 4;
+    cell.className = "text-center text-secondary py-4";
+    cell.textContent = "Enter an order number to find a matching sample record.";
+    resultCount.textContent = "3 sample orders";
+    return;
+  }
+  if (matches.length === 0) {
+    const row = ordersBody.insertRow();
+    const cell = row.insertCell();
+    cell.colSpan = 4;
+    cell.className = "text-center py-4";
+    cell.textContent = "No sample order matched that number. Check the number or try NR-10482, NR-10517, or NR-10603.";
+    resultCount.textContent = "0 matches";
+    trackingMessage.className = "alert alert-warning mt-3 mb-0";
+    trackingMessage.textContent = "No matching demo record found. This is not a live order lookup.";
+    return;
+  }
+  matches.forEach(item => {
+    const row = ordersBody.insertRow();
+    row.className = "table-success";
+    [item.order, item.status, item.delivery, item.update].forEach(value => {
+      const cell = row.insertCell();
+      cell.textContent = value; // textContent prevents user input from being treated as HTML.
+    });
+  });
+  resultCount.textContent = matches.length + (matches.length === 1 ? " match" : " matches");
+  trackingMessage.className = "alert alert-success mt-3 mb-0";
+  trackingMessage.textContent = "Found " + matches.length + " matching sample order record" + (matches.length === 1 ? "." : "s.");
+}
+orderSearch.addEventListener("input", () => renderOrders(orderSearch.value));
+trackingForm.addEventListener("submit", event => {
+  event.preventDefault();
+  if (!orderSearch.value.trim()) {
+    orderSearch.setAttribute("aria-invalid", "true");
+    trackingMessage.className = "alert alert-warning mt-3 mb-0";
+    trackingMessage.textContent = "Enter an order number to search the sample table.";
+    orderSearch.focus();
+    return;
+  }
+  orderSearch.removeAttribute("aria-invalid");
+  renderOrders(orderSearch.value);
+});
+document.getElementById("clearSearch").addEventListener("click", () => {
+  orderSearch.value = "";
+  orderSearch.removeAttribute("aria-invalid");
+  renderOrders("");
+  orderSearch.focus();
+});
+
+// Customer service/returns form: browser-side validation and clear demo confirmation.
+// No information is transmitted or stored; a production site needs an approved secure endpoint.
+const serviceForm = document.getElementById("serviceForm");
+const formResult = document.getElementById("formResult");
+serviceForm.addEventListener("submit", event => {
+  event.preventDefault();
+  formResult.replaceChildren();
+  if (!serviceForm.checkValidity()) {
+    serviceForm.classList.add("was-validated");
+    const firstInvalid = serviceForm.querySelector(":invalid");
+    if (firstInvalid) firstInvalid.focus();
+    return;
+  }
+  serviceForm.classList.remove("was-validated");
+  const box = document.createElement("div");
+  box.className = "alert alert-success mb-0";
+  const heading = document.createElement("p");
+  heading.className = "fw-bold mb-1";
+  heading.textContent = "Demo form validated successfully";
+  const message = document.createElement("p");
+  message.className = "mb-0";
+  message.textContent = "No request was sent or saved. A production version should securely route this request to customer service and return a real reference number.";
+  box.append(heading, message);
+  formResult.append(box);
+});
+</script>
+</body>
+</html>
