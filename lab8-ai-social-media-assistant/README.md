@@ -15,6 +15,19 @@ A ChatGPT Project that acts as a social media drafting assistant for Patagonia, 
 | File | Contents |
 |------|----------|
 | `Lab8_AI_Social_Media_Assistant_Evidence.pdf` | The full 12-page Lab 8 report, with all screenshots and evidence |
+| `AGENTS.md` | Reusable assistant instructions, including the version 3 review controls |
+| `Patagonia-Public-Source-Organization-Brief.txt` | Public-source organization knowledge and approved facts |
+
+## Recreate the assistant
+
+1. Download `AGENTS.md` and `Patagonia-Public-Source-Organization-Brief.txt` from this folder.
+2. Create a new ChatGPT Project (or equivalent AI workspace).
+3. Copy the contents of `AGENTS.md` into its project instructions and upload the organization brief as a knowledge file.
+4. Start a conversation using the sample request below. Review the draft before any publication.
+
+**Sample request:** Platform: Instagram; audience: college students who hike; objective: repair awareness; tone: friendly; creativity: medium; topic: gear repair; approved facts: the Patagonia repair page offers DIY repair guides; call to action: visit https://www.patagonia.com/repairs/.
+
+This is a classroom prototype, not an official Patagonia service. The repository files are sufficient to recreate it without access to the original private ChatGPT Project.
 
 ### What the PDF covers
 
@@ -39,12 +52,9 @@ A ChatGPT Project that acts as a social media drafting assistant for Patagonia, 
 | 3 | Facebook | Local outdoor community | Community engagement; warm and light humor; high | Flagged: "mystery stain" and "bonus points" were removed, and the prompt was updated to version 3 |
 | 4 | X | Busy outdoor customers | Product-care education and link clicks; practical; low | Passed. Character count checked separately |
 
-## Links
+## Reviewer access
 
-- ChatGPT Project: https://chatgpt.com/g/g-p-6aeb62c6227c8191b13c06f679547006/project
-- Project test conversation: https://chatgpt.com/g/g-p-6aeb62c6227c8191b13c06f679547006/c/6aeb640b-643c-83e8-b584-058197bea99a
-
-Both links need a ChatGPT login with access. The PDF has everything reviewers need without them.
+The evidence PDF, reusable instructions and public-source organization brief are stored directly in this folder. Reviewers can assess the design, test cases, revisions and governance controls without signing into the author's ChatGPT account.
 
 ## Connection to the WOC project
 
