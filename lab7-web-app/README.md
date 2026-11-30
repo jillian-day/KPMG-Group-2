@@ -1,4 +1,4 @@
-# Lab 7 - Building a Web Page with ChatGPT - Business Process Improvement
+# Lab 7 - Business Process Improvement
 
 ## Project Description
 This created website from the lab focuses on processing customer orders or returns in retail. We used ChatGPT to create and revise a website for this area of interest and process.
