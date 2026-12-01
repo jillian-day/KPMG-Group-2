@@ -28,6 +28,7 @@ WOC is a growing outdoor recreation and retail company in Salt Lake City, with s
 |--------|-----|---------------|
 | [`lab2-tableau/`](lab2-tableau/) | Lab 2: Tableau BI Data Visualization | Tableau workbook (`Part2_WOC_Dashboard.twbx`) and a dashboard screenshot tracking store rentals by location, double-booking errors and rentals over time |
 | [`lab3-mobile-app/`](lab3-mobile-app/) | Lab 3: Mobile App Using Thunkable | Thunkable prototype link plus design and block screenshots of the inventory search, results and help screens |
+| [`lab4-sql-investigation/`](lab4-sql-investigation/) | Lab 4: AI-Assisted SQL Investigation | WOC rental conflict query, SQLite test results using fictional bookings, and a link to the Lab 2 dashboard |
 | [`lab7-web-app/`](lab7-web-app/) | Lab 7: Business Process Improvement (web page with ChatGPT) | Three versions of a web page for processing customer orders and returns, a screenshot of each, the ChatGPT conversation link and a full evidence PDF |
 | [`lab8-ai-social-media-assistant/`](lab8-ai-social-media-assistant/) | Lab 8: AI Social Media Assistant | Evidence PDF for a ChatGPT Project assistant: knowledge base, saved instructions, workflow diagram, four platform tests, a documented failure and fix, and the management recommendation |
 | [`lab10-ai-outsourcing/`](lab10-ai-outsourcing/) | Lab 10: AI Strategy and Outsourcing Decision | Evidence PDF for a Teachable Machine proof of concept (trained model and two held-out tests), Upwork candidate research, a staffing and cost estimate, and the executive recommendation |
